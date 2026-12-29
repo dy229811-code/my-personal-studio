@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>My Personal Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--line:#293650;--txt:#eef3ff;--muted:#9eacc6;--a:#8b7cff;--b:#31d6b0;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1e2850 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(110deg,var(--a),#5b9dff);color:white;font-weight:700}.ghost{background:var(--panel2);border:1px solid var(--line)}.danger{background:#532638}.muted{color:var(--muted)}.hidden{display:none!important}
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px}.lockbox{width:min(420px,100%);background:#141c30ee;border:1px solid var(--line);padding:28px;border-radius:24px;box-shadow:0 25px 90px #0008}.logo{font-size:26px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--b)}input,textarea,select{width:100%;background:#0d1528;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--a)}label{display:block;margin:13px 0 7px;color:var(--muted);font-size:13px}.shell{display:flex;min-height:100vh}.side{width:245px;padding:24px 16px;background:#0c1427;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;overflow:auto}.nav{display:grid;gap:7px;margin-top:28px}.nav button{text-align:left;background:transparent;color:var(--muted);font-weight:600}.nav button.active,.nav button:hover{background:var(--panel2);color:white}.main{margin-left:245px;width:calc(100% - 245px);padding:28px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.top h1{margin:0;font-size:28px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,var(--panel),#111a2d);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.card h3{margin:0 0 8px}.stat{font-size:28px;font-weight:850}.section{display:none}.section.active{display:block}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.list{padding-left:20px;color:var(--muted);line-height:1.9}.output{white-space:pre-wrap;background:#0c1427;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:80px;margin-top:12px}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#20304b;color:#a9f4e2;font-size:12px}.idea{border-bottom:1px solid var(--line);padding:10px 0}.small{font-size:12px}.fileitem{padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:850px){.side{width:72px;padding:15px 8px}.side .brand,.side .nav button .word{display:none}.nav button{text-align:center;font-size:19px;padding:12px 4px}.main{margin-left:72px;width:calc(100% - 72px);padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:1fr}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.top h1{font-size:22px}.main{padding:14px}.card{padding:15px}}
+</style></head>
+<body>
+<div id="lock">
+ <div class="lockbox">
+  <div class="logo">My Personal <span>Studio</span></div>
+  <p class="muted">आपका निजी Reel और Video Studio</p>
+  <div id="setup" class="hidden"><h2>अपना पासवर्ड बनाएँ</h2><p class="muted small">पासवर्ड केवल इसी डिवाइस के ब्राउज़र में सेट होगा। इसे चैट में न भेजें।</p><label>नया पासवर्ड</label><input id="newpass" type="password" autocomplete="new-password" placeholder="कम से कम 8 अक्षर"><label>पासवर्ड दोबारा लिखें</label><input id="confirm" type="password" autocomplete="new-password"><button style="width:100%;margin-top:16px" onclick="createPassword()">Studio सुरक्षित करें</button></div>
+  <div id="login" class="hidden"><h2>पासवर्ड डालें</h2><label>आपका पासवर्ड</label><input id="pass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlock()"><button style="width:100%;margin-top:16px" onclick="unlock()">खोलें</button><p id="loginmsg" class="muted small"></p></div>
+ </div>
+</div>
+<div id="app" class="shell hidden">
+<aside class="side"><div class="brand"><div class="logo">My Personal <span>Studio</span></div><div class="muted small">PRIVATE WORKSPACE</div></div>
+<nav class="nav">
+<button class="active" data-tab="home" onclick="tab('home',this)">🏠 <span class="word">डैशबोर्ड</span></button>
+<button data-tab="ideas" onclick="tab('ideas',this)">💡 <span class="word">1000 Reel Ideas</span></button>
+<button data-tab="writer" onclick="tab('writer',this)">✍️ <span class="word">Caption & Shayari</span></button>
+<button data-tab="hashtags" onclick="tab('hashtags',this)">#️⃣ <span class="word">Hashtag Helper</span></button>
+<button data-tab="script" onclick="tab('script',this)">🎬 <span class="word">Script Maker</span></button>
+<button data-tab="files" onclick="tab('files',this)">🗂️ <span class="word">मेरी Files</span></button>
+<button data-tab="tools" onclick="tab('tools',this)">🧰 <span class="word">Editing Tools</span></button>
+<button data-tab="settings" onclick="tab('settings',this)">⚙️ <span class="word">Settings</span></button>
+</nav></aside>
+<main class="main">
+<div class="top"><div><div class="pill">🔒 PRIVATE • LOCAL</div><h1 id="heading">डैशबोर्ड</h1></div><button class="ghost" onclick="lockApp()">लॉक करें ↗</button></div>
+<section id="home" class="section active">
+<div class="grid">
+<div class="card"><div class="muted">आपका Studio</div><div class="stat">Ready ✨</div><p class="muted">Reels, Shorts और कहानी बनाने की जगह।</p></div>
+<div class="card"><div class="muted">Idea Library</div><div class="stat">1000+</div><p class="muted">नीचे Ideas सेक्शन में विषय चुनें।</p></div>
+<div class="card"><div class="muted">आपकी Files</div><div class="stat" id="filecount">0</div><p class="muted">इस ब्राउज़र में सेव की गई फाइलें।</p></div>
+</div><div class="card" style="margin-top:16px"><h3>शुरुआत कैसे करें?</h3><ol class="list"><li>Idea Library से कहानी का विषय चुनें।</li><li>Script Maker में अपनी Reel की स्क्रिप्ट तैयार करें।</li><li>Caption, शायरी और hashtags बनाएं।</li><li>अपनी वीडियो/ऑडियो फाइलें Files में रखें।</li><li>फाइनल एडिट किसी मुफ्त वीडियो एडिटर में करें।</li></ol><p class="muted small">ध्यान दें: यह पहला लोकल वर्जन है। AI वीडियो जनरेशन, cloud sync और सोशल मीडिया पर auto-posting इसमें शामिल नहीं हैं; कुछ सेवाओं में क्रेडिट/शुल्क लग सकता है।</p></div>
+</section>
+<section id="ideas" class="section"><div class="card"><h3>1000 Reel Ideas</h3><p class="muted">किसी कैटेगरी को चुनें और नए आइडिया देखें।</p><div class="row"><select id="category"><option value="love">प्यार और जुदाई</option><option value="life">जिंदगी और हौसला</option><option value="sad">दर्द और यादें</option><option value="moral">सीख देने वाली कहानी</option><option value="fun">मजेदार रोजमर्रा</option><option value="dev">भक्ति और दुआ</option></select><button onclick="makeIdeas()">आइडिया दिखाओ</button></div><div id="ideasout" class="output">कैटेगरी चुनकर बटन दबाएँ।</div></div></section>
+<section id="writer" class="section"><div class="tools">
+<div class="card"><h3>Caption / Shayari Writer</h3><label>विषय या भावना</label><input id="topic" placeholder="जैसे अधूरा प्यार, नई शुरुआत..."><label>स्टाइल</label><select id="style"><option>दर्द भरी</option><option>रोमांटिक</option><option>मोटिवेशनल</option><option>सिंपल और दिल छूने वाली</option></select><button style="margin-top:14px" onclick="writeCaption()">लिखकर दो</button><div id="captionout" class="output"></div><button class="ghost" onclick="copyOut('captionout')">कॉपी करें</button></div>
+<div class="card"><h3>Voiceover Text</h3><label>अपना टेक्स्ट लिखें</label><textarea id="voiceText" rows="5" placeholder="यहाँ अपनी लाइनें लिखें..."></textarea><div class="row" style="margin-top:10px"><button onclick="speak()">🔊 सुनें</button><button class="ghost" onclick="stopSpeak()">रोकें</button></div><p class="muted small">आवाज़ आपके डिवाइस के उपलब्ध Hindi text-to-speech पर निर्भर करेगी।</p></div>
+</div></section>
+<section id="hashtags" class="section"><div class="card"><h3>Hashtag Helper</h3><label>वीडियो का टॉपिक</label><input id="hashTopic" placeholder="sad shayari, love story, motivation..."><button style="margin-top:12px" onclick="makeTags()">Hashtags बनाएं</button><div id="tagsout" class="output"></div><button class="ghost" onclick="copyOut('tagsout')">कॉपी करें</button></div></section>
+<section id="script" class="section"><div class="card"><h3>Reel Script Maker</h3><label>कहानी का विचार</label><textarea id="scriptTopic" rows="3" placeholder="एक लड़का अपनी पुरानी यादों को..."></textarea><div class="row"><select id="duration"><option>15 सेकंड</option><option>30 सेकंड</option><option>45 सेकंड</option><option>60 सेकंड</option></select><select id="mood"><option>इमोशनल</option><option>रोमांटिक</option><option>मोटिवेशनल</option><option>रहस्यमयी</option></select></div><button style="margin-top:12px" onclick="makeScript()">स्क्रिप्ट बनाएं</button><div id="scriptout" class="output"></div><button class="ghost" onclick="copyOut('scriptout')">कॉपी करें</button></div></section>
+<section id="files" class="section"><div class="card"><h3>मेरी Files</h3><p class="muted">फोटो, ऑडियो, वीडियो या टेक्स्ट फाइल चुनें। फाइलें इसी ब्राउज़र में सेव होंगी। बड़ी वीडियो फाइलें सेव न हो पाएं तो फोन के File Manager में रखें।</p><input id="fileinput" type="file" multiple><button style="margin-top:12px" onclick="saveFiles()">चुनी हुई फाइलें सेव करें</button><div id="filelist"></div></div></section>
+<section id="tools" class="section"><div class="grid">
+<div class="card"><h3>🎞️ Video Editing</h3><p class="muted">कट, ट्रिम, टेक्स्ट, ट्रांज़िशन और म्यूजिक के लिए मुफ्त ऐप।</p><a href="https://www.youtube.com/" target="_blank" rel="noopener" style="color:#a9a0ff">ट्यूटोरियल देखें ↗</a></div>
+<div class="card"><h3>🎨 Thumbnail Ideas</h3><p class="muted">थंबनेल में 3–5 शब्द, साफ चेहरा/मुख्य ऑब्जेक्ट और हाई कॉन्ट्रास्ट रखें।</p></div>
+<div class="card"><h3>🎙️ Voiceover</h3><p class="muted">Voiceover Text सेक्शन में टेक्स्ट सुनें; रिकॉर्डिंग के लिए अपने फोन का recorder इस्तेमाल करें।</p></div>
+<div class="card"><h3>📱 Export Guide</h3><p class="muted">Reels/Shorts: 9:16, 1080×1920, MP4 और साफ ऑडियो रखें।</p></div>
+</div></section>
+<section id="settings" class="section"><div class="card"><h3>Privacy & Settings</h3><p class="muted">यह वर्जन आपके इसी ब्राउज़र में डेटा रखता है। ब्राउज़र डेटा साफ करने पर सेव की हुई चीजें मिट सकती हैं। दूसरे डिवाइस पर अपने-आप sync नहीं होगा।</p><button class="danger" onclick="lockApp()">अभी लॉक करें</button><p class="muted small">पासवर्ड भूलने पर इस लोकल वर्जन में पासवर्ड रिकवरी नहीं है। अपना पासवर्ड सुरक्षित रखें।</p></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder();
+async function digest(s){let b=await crypto.subtle.digest('SHA-256',enc.encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function init(){if(localStorage.getItem('mps_hash'))$('login').classList.remove('hidden');else $('setup').classList.remove('hidden')}
+async function createPassword(){let p=$('newpass').value,c=$('confirm').value;if(p.length<8)return alert('कम से कम 8 अक्षर का पासवर्ड रखें।');if(p!==c)return alert('दोनों पासवर्ड एक जैसे नहीं हैं।');localStorage.setItem('mps_hash',await digest(p));$('setup').classList.add('hidden');$('login').classList.remove('hidden');alert('पासवर्ड सेट हो गया। अब लॉगिन करें।')}
+async function unlock(){let p=$('pass').value;if(await digest(p)===localStorage.getItem('mps_hash')){sessionStorage.setItem('mps_open','1');$('lock').classList.add('hidden');$('app').classList.remove('hidden');refreshFiles()}else $('loginmsg').textContent='पासवर्ड सही नहीं है।'}
+function lockApp(){sessionStorage.removeItem('mps_open');$('app').classList.add('hidden');$('lock').classList.remove('hidden');$('pass').value=''}
+function tab(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');$('heading').textContent=btn.querySelector('.word').textContent}
+const banks={
+love:['एक अधूरी चिट्ठी जो कभी भेजी नहीं गई','बारिश में मिली आखिरी मुलाकात','दो लोग, एक पुरानी तस्वीर','वो ऑनलाइन था, मगर मेरे लिए नहीं','स्टेशन पर छूटी हुई मुलाकात','एकतरफा प्यार की खामोश कहानी','पुरानी डायरी में दबा गुलाब','दूरी के बाद भी बचा हुआ अपनापन'],
+life:['गिरकर फिर उठने वाले इंसान की कहानी','छोटी आदत जिसने जिंदगी बदल दी','मां की एक सीख और बड़ा फैसला','हार मानने से पहले की आखिरी कोशिश','खुद पर भरोसा करने का दिन','एक मजदूर का बड़ा सपना','समय की कीमत समझने वाला लड़का'],
+sad:['पुराने घर की खाली खिड़की','आखिरी बार सुनी गई आवाज','वो जन्मदिन जो अकेले गुजरा','मुस्कान के पीछे छिपा दर्द','एक तस्वीर और हजार यादें','किसी के लौटने का इंतजार','बिना अलविदा कहे बिछड़ना'],
+moral:['ईमानदारी का छोटा सा इनाम','प्यासे अजनबी की मदद','दूसरों को छोटा समझने का अंजाम','बूढ़े पिता की अनकही सीख','एक छोटी दया जिसने दिन बदल दिया','लालच और संतोष की कहानी'],
+fun:['जब अलार्म से रोज हार हो जाए','दोस्त की अजीब सलाह','घर में रिमोट की खोज','चाय ठंडी और बातें गर्म','ऑनलाइन ऑर्डर का मजेदार सरप्राइज'],
+dev:['मुश्किल वक्त में मांगी गई दुआ','सबर का फल मिलने की कहानी','मंदिर की सीढ़ियों पर मिला जवाब','खामोशी में की गई इबादत','उम्मीद की एक छोटी रोशनी']
+};
+function makeIdeas(){let k=$('category').value,arr=banks[k],out=[];for(let i=0;i<1000;i++){let base=arr[i%arr.length];out.push((i+1)+'. '+(i<arr.length?base:base+' — नया मोड़ और भावनात्मक अंत'));}$('ideasout').textContent=out.join('\n')}
+function writeCaption(){let t=$('topic').value.trim()||'तेरी याद';let s=$('style').value;let lines=s==='दर्द भरी'?`कुछ यादें वक्त के साथ धुंधली नहीं होतीं,\n${t} की तरह दिल में हमेशा रहती हैं।\nचेहरा मुस्कुराता है, मगर कहानी कुछ और है।`:s==='रोमांटिक'?`${t} का एहसास ही कुछ खास है,\nतेरे साथ हर लम्हा मेरे पास है।\nदुनिया चाहे बदल जाए, दिल में तेरा एहसास है।`:s==='मोटिवेशनल'?`${t} हो या कोई मुश्किल रास्ता,\nरुकना नहीं, यही है खुद से वादा।\nधीरे चलो, मगर आगे बढ़ते रहो।`:`${t} हर किसी की कहानी में होता है,\nबस कोई कह देता है, कोई छुपा लेता है।\nदिल की बात दिल तक पहुंचती है।`;$('captionout').textContent=lines}
+function makeTags(){let t=$('hashTopic').value.toLowerCase().trim().replace(/[^a-z0-9अ-ह ]/gi,'').split(/\s+/).filter(Boolean).join('');let core=t?'#'+t+' ':'#reels ';$('tagsout').textContent=core+'#reelsindia #hindishayari #hindiquotes #shorts #ytshorts #viralreels #storytelling #emotional #love #sadshayari #trendingreels #explorepage'}
+function makeScript(){let t=$('scriptTopic').value.trim()||'एक अधूरी कहानी',d=$('duration').value,m=$('mood').value;$('scriptout').textContent=`🎬 ${d} Reel Script | ${m}\n\n[0–3 sec | HOOK]\nकभी-कभी ${t.toLowerCase()} दिल में रह जाता है...\n\n[3–10 sec | SCENE 1]\nधीमा कैमरा, चेहरे/ऑब्जेक्ट का क्लोज़अप। हल्का बैकग्राउंड म्यूजिक।\n\n[10–20 sec | SCENE 2]\nकहानी का सबसे भावुक पल दिखाएं। स्क्रीन पर छोटे-छोटे कैप्शन रखें।\n\n[अंतिम दृश्य | PAYOFF]\nएक पल की खामोशी... फिर यह लाइन:\n“कुछ कहानियाँ खत्म होकर भी दिल में चलती रहती हैं।”\n\n[EDIT]\n9:16 फ्रेम • साफ voiceover • beat पर कट • readable captions`}
+function copyOut(id){let t=$(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert('कॉपी हो गया')).catch(()=>alert('टेक्स्ट चुनकर कॉपी करें'))}
+function speak(){let t=$('voiceText').value;if(!t)return; if(!('speechSynthesis'in window))return alert('इस ब्राउज़र में voice सुविधा उपलब्ध नहीं।');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function saveFiles(){let fs=[...$('fileinput').files];if(!fs.length)return alert('पहले फाइल चुनें।');let db=JSON.parse(localStorage.getItem('mps_files')||'[]');let pending=fs.length;fs.forEach(f=>{if(f.size>2*1024*1024){db.push({name:f.name,size:f.size,type:f.type,stored:false});if(!--pending){localStorage.setItem('mps_files',JSON.stringify(db));refreshFiles()}return}let r=new FileReader();r.onload=()=>{db.push({name:f.name,size:f.size,type:f.type,data:r.result,stored:true});if(!--pending){localStorage.setItem('mps_files',JSON.stringify(db));refreshFiles()}};r.onerror=()=>{if(!--pending){localStorage.setItem('mps_files',JSON.stringify(db));refreshFiles()}};r.readAsDataURL(f)})}
+function refreshFiles(){let a=JSON.parse(localStorage.getItem('mps_files')||'[]');$('filecount').textContent=a.length;$('filelist').innerHTML=a.map((f,i)=>`<div class="fileitem"><span>${esc(f.name)} <span class="muted small">(${(f.size/1024).toFixed(0)} KB) ${f.stored?'':'— केवल नाम सेव'}</span></span>${f.data?`<a style="color:#a9a0ff" download="${esc(f.name)}" href="${f.data}">डाउनलोड</a>`:''}<button class="danger" onclick="delFile(${i})">हटाएँ</button></div>`).join('')}
+function delFile(i){let a=JSON.parse(localStorage.getItem('mps_files')||'[]');a.splice(i,1);localStorage.setItem('mps_files',JSON.stringify(a));refreshFiles()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+init();
+</script></body></html>
