@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>My Personal Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1020;--panel:#151d31;--panel2:#1c2740;--text:#f5f7ff;--muted:#aab4ca;--accent:#9b8cff;--line:#2c3854}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1020,#14132b 55%,#0b1020);color:var(--text);font:15px system-ui,Arial}
+header{padding:22px 16px 15px;position:sticky;top:0;background:#0b1020ee;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:23px;margin:0 0 5px}header p{color:var(--muted);margin:0;font-size:13px}
+.wrap{max-width:1050px;margin:auto;padding:16px}.hero{background:linear-gradient(120deg,#29204f,#182b48);border:1px solid #51467e;padding:18px;border-radius:18px;margin-bottom:16px}
+.hero h2{margin:0 0 7px}.hero p{margin:0;color:#d5d8f2;line-height:1.5}
+.search{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:white;margin:12px 0}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:20px}
+.tab.active{background:var(--accent);color:#100e22;border-color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+.card h3{margin:0 0 8px;font-size:16px}.card p{color:var(--muted);font-size:13px;line-height:1.45}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1528;color:white;font:inherit}
+textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:#100e22;font-weight:700;margin:8px 6px 0 0}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.output{white-space:pre-wrap;background:#0d1528;border:1px solid var(--line);padding:12px;border-radius:10px;min-height:55px;margin-top:10px;line-height:1.6}
+.hidden{display:none!important}.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 8px;color:#c9c2ff;font-size:11px;margin:2px}
+video{width:100%;max-height:360px;background:#05070d;border-radius:12px;margin-top:10px}
+footer{color:var(--muted);font-size:12px;padding:24px 4px;text-align:center}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<header><h1>🎬 My Personal Studio</h1><p>Free-first creator toolkit • आपके फोन में ही काम करने वाले टूल</p></header>
+<main class="wrap">
+<section class="hero"><h2>अपना अगला Reel बनाओ ✨</h2><p>Ideas, captions, shayari, scripts, hashtags, voice, subtitles और basic video utilities — बिना subscription वाले browser tools।</p><span class="pill">No credit system</span><span class="pill">Local-first</span><span class="pill">Mobile friendly</span></section>
+<input class="search" id="search" placeholder="🔎 कोई टूल खोजें — जैसे caption, voice, video...">
+<nav class="tabs" id="tabs">
+<button class="tab active" data-cat="all">सभी</button><button class="tab" data-cat="writing">लेखन</button><button class="tab" data-cat="reel">Reel Planning</button><button class="tab" data-cat="video">Video Tools</button><button class="tab" data-cat="voice">Voice & Subtitle</button><button class="tab" data-cat="files">Files</button>
+</nav>
+<div class="grid" id="toolgrid">
+<section class="card" data-cat="writing" data-key="caption captions hook social post"><h3>✍️ Caption & Hook Maker</h3><p>विषय से caption और शुरुआत की लाइनें बनाएं।</p><label>वीडियो का विषय</label><input id="capTopic" placeholder="जैसे अधूरी मोहब्बत"><button onclick="makeCaption()">बनाओ</button><div class="output" id="capOut"></div><button class="secondary" onclick="copyOut('capOut')">कॉपी</button></section>
+<section class="card" data-cat="writing" data-key="shayari poetry sad love"><h3>💔 Shayari Studio</h3><p>मूड चुनकर शायरी के नए drafts बनाएं।</p><select id="mood"><option value="sad">दर्द भरी</option><option value="love">मोहब्बत</option><option value="hope">उम्मीद</option><option value="attitude">Attitude</option></select><button onclick="makeShayari()">शायरी बनाओ</button><div class="output" id="shayOut"></div><button class="secondary" onclick="copyOut('shayOut')">कॉपी</button></section>
+<section class="card" data-cat="reel" data-key="script storyboard reel story"><h3>🎞️ Reel Script Builder</h3><p>Hook, scene, voiceover और ending का ढांचा।</p><input id="scriptTopic" placeholder="कहानी का विषय"><select id="duration"><option>15 सेकंड</option><option>30 सेकंड</option><option>45 सेकंड</option><option>60 सेकंड</option></select><button onclick="makeScript()">Script बनाओ</button><div class="output" id="scriptOut"></div><button class="secondary" onclick="copyOut('scriptOut')">कॉपी</button></section>
+<section class="card" data-cat="reel" data-key="ideas video concepts 1000"><h3>💡 1000+ Idea Mixer</h3><p>विभिन्न विषय, भाव और दृश्य मिलाकर नए prompts बनाएं।</p><select id="ideaType"><option>Emotional story</option><option>Love story</option><option>Motivational</option><option>Comedy</option><option>Life lesson</option><option>2D object story</option></select><button onclick="makeIdeas()">10 नए Ideas</button><div class="output" id="ideaOut"></div><button class="secondary" onclick="copyOut('ideaOut')">कॉपी</button><p class="small">Idea combinations से 1000 से अधिक अलग prompts बनते हैं; यह तैयार 1000 manually reviewed stories की सूची नहीं है।</p></section>
+<section class="card" data-cat="writing" data-key="hashtag tags instagram youtube"><h3>#️⃣ Hashtag Mixer</h3><p>विषय के हिसाब से hashtags का सेट।</p><input id="tagTopic" placeholder="जैसे sad shayari"><button onclick="makeTags()">Hashtags बनाओ</button><div class="output" id="tagOut"></div><button class="secondary" onclick="copyOut('tagOut')">कॉपी</button></section>
+<section class="card" data-cat="voice" data-key="text to speech voice बोलकर सुनाएं"><h3>🔊 Text to Speech</h3><p>फोन/browser की उपलब्ध आवाज़ से टेक्स्ट सुनें।</p><textarea id="ttsText" placeholder="यहाँ voiceover लिखें..."></textarea><button onclick="speakText()">सुनें</button><button class="secondary" onclick="speechSynthesis.cancel()">रोकें</button><p class="small">आवाज़ और हिंदी सपोर्ट आपके डिवाइस/browser पर निर्भर है।</p></section>
+<section class="card" data-cat="voice" data-key="subtitle srt captions timestamp"><h3>📝 SRT Subtitle Maker</h3><p>हर लाइन के लिए अनुमानित subtitle timing बनाएं।</p><textarea id="srtText" placeholder="हर subtitle अलग लाइन में लिखें"></textarea><label>हर लाइन का समय (सेकंड)</label><input id="srtSecs" type="number" value="3" min="1"><button onclick="makeSrt()">SRT बनाओ</button><div class="output" id="srtOut"></div><button class="secondary" onclick="downloadText('srtOut','subtitles.srt')">.srt डाउनलोड</button></section>
+<section class="card" data-cat="video" data-key="video preview player upload"><h3>🎥 Video Preview</h3><p>फोन से वीडियो चुनकर preview करें।</p><input type="file" id="videoFile" accept="video/*"><video id="videoPreview" controls class="hidden"></video><p class="small" id="videoInfo">वीडियो आपके browser में ही preview होगा।</p></section>
+<section class="card" data-cat="video" data-key="thumbnail frame poster image"><h3>🖼️ Video Thumbnail</h3><p>चुने हुए वीडियो के मौजूदा frame की image सेव करें।</p><label>Frame समय (सेकंड)</label><input id="frameTime" type="number" value="1" min="0" step=".1"><button onclick="saveFrame()">Thumbnail डाउनलोड</button><p class="small">पहले ऊपर Video Preview में वीडियो चुनें।</p></section>
+<section class="card" data-cat="files" data-key="text file notes download"><h3>📄 Text File Maker</h3><p>अपनी script या notes को .txt में सेव करें।</p><textarea id="fileText" placeholder="अपना टेक्स्ट लिखें..."></textarea><button onclick="downloadArea('fileText','my-script.txt')">TXT डाउनलोड</button></section>
+<section class="card" data-cat="reel" data-key="shot list scene planning"><h3>🎬 Shot List Planner</h3><p>वीडियो शूट करने के लिए scene checklist बनाएं।</p><input id="shotTopic" placeholder="Reel का विषय"><button onclick="makeShots()">Shot list बनाओ</button><div class="output" id="shotOut"></div><button class="secondary" onclick="copyOut('shotOut')">कॉपी</button></section>
+<section class="card" data-cat="writing" data-key="title youtube reel title"><h3>🔠 Title Generator</h3><p>छोटे और ध्यान खींचने वाले title drafts।</p><input id="titleTopic" placeholder="वीडियो किस बारे में है?"><button onclick="makeTitles()">Title बनाओ</button><div class="output" id="titleOut"></div><button class="secondary" onclick="copyOut('titleOut')">कॉपी</button></section>
+</div>
+<footer>My Personal Studio • Free-first browser tools. AI video generation, cloud storage और professional timeline editor शामिल नहीं हैं। अपनी निजी फाइलें सार्वजनिक GitHub repository में upload न करें।</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function put(id,t){$(id).textContent=t}
+function copyOut(id){navigator.clipboard?.writeText($(id).textContent).then(()=>alert('कॉपी हो गया')).catch(()=>alert('टेक्स्ट को long-press करके कॉपी करें'))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function makeCaption(){let t=$('capTopic').value.trim()||'ज़िंदगी';put('capOut',[
+`कुछ एहसास शब्दों से नहीं, खामोशी से समझे जाते हैं… #${t.replace(/\s/g,'')}`,
+`हर कहानी का एक अनकहा पन्ना होता है — आज वही सुनिए।`,
+`जो दिल को छू जाए, वही असली कहानी है।`,
+`कभी-कभी एक पल पूरी ज़िंदगी याद दिला देता है।`,
+`यह सिर्फ वीडियो नहीं, किसी के दिल की आवाज़ है।`
+].join('\n\n'))}
+const shay={sad:['तेरे जाने के बाद भी तेरा इंतज़ार रहा,\nदिल टूटता रहा मगर तुझसे प्यार रहा।','हमने खामोशी में भी तेरा नाम लिखा,\nऔर तूने हमें यादों से भी मिटा दिया।','आँखों ने छुपाया, दिल ने बता दिया,\nजिसे अपना समझा उसी ने रुला दिया।'],love:['तेरी हँसी से मेरी सुबह सँवर जाती है,\nतेरी याद हर शाम को महका जाती है।','तू पास हो तो हर रास्ता आसान लगे,\nतेरे बिना ये दुनिया वीरान लगे।'],hope:['रात कितनी भी गहरी हो, सवेरा आएगा,\nजो आज रुका है, कल फिर मुस्कुराएगा।'],attitude:['हम अपनी राह खुद बनाते हैं,\nभीड़ में नहीं, पहचान में नज़र आते हैं।']};
+function makeShayari(){put('shayOut',pick(shay[$('mood').value]))}
+function makeScript(){let t=$('scriptTopic').value||'एक अनकही कहानी',d=$('duration').value;put('scriptOut',`REEL: ${t} (${d})\n\n0–3s HOOK: एक सवाल/चौंकाने वाला दृश्य\n3–10s SCENE 1: किरदार और जगह दिखाएं\n10–20s SCENE 2: भावनात्मक मोड़ + voiceover\nआखिरी हिस्सा: असरदार खुलासा या सीख\nENDING: एक याद रहने वाली लाइन + हल्का CTA\n\nEDIT: 9:16, साफ़ voiceover, readable captions, music कम volume पर।`)}
+const nouns=['पुरानी चिट्ठी','टूटा खिलौना','खाली बेंच','बारिश की खिड़की','बुझता दीया','एक जोड़ी जूते','पुरानी घड़ी','कागज़ की नाव','सूखा गुलाब','खाली फ्रेम','टूटी पेंसिल','बस स्टॉप'];
+const twists=['जिसका इंतज़ार था वह कभी नहीं आया','एक छोटी मदद ने ज़िंदगी बदल दी','पुरानी याद ने सच बता दिया','किसी अनजान ने उम्मीद लौटा दी','खामोशी ने सबसे बड़ा जवाब दिया','एक गलती से रिश्ता बच गया','आखिरी मुलाकात अधूरी रह गई','किसी ने बिना बताए साथ निभाया'];
+const feels=['दर्द','मोहब्बत','उम्मीद','दोस्ती','माफी','हिम्मत','यादें','परिवार','कुर्बानी','नई शुरुआत'];
+function makeIdeas(){let out=[];for(let i=0;i<10;i++)out.push(`${i+1}. ${pick(nouns)} पर आधारित ${$('ideaType').value.toLowerCase()} — ${pick(feels)} का एहसास; मोड़: ${pick(twists)}।`);put('ideaOut',out.join('\n\n'))}
+function makeTags(){let t=($('tagTopic').value||'reels').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().split(/\s+/).join('');put('tagOut',['#reels','#reelsindia','#hindicontent','#storytelling','#viralreels','#creatorindia','#shortvideo','#explorepage','#'+t,'#trendingreels'].join(' '))}
+function speakText(){let txt=$('ttsText').value;if(!txt.trim())return alert('पहले टेक्स्ट लिखें');if(!('speechSynthesis'in window))return alert('इस browser में Text to Speech उपलब्ध नहीं');let u=new SpeechSynthesisUtterance(txt);u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}
+function timeS(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${sec.toFixed(3).padStart(6,'0')}`.replace('.',',')}
+function makeSrt(){let lines=$('srtText').value.split('\n').filter(x=>x.trim()),dur=Math.max(1,+$('srtSecs').value||3),s='';lines.forEach((x,i)=>s+=`${i+1}\n${timeS(i*dur)} --> ${timeS((i+1)*dur)}\n${x}\n\n`);put('srtOut',s||'पहले subtitle lines लिखें।')}
+function downloadText(id,name){downloadBlob($(id).textContent,name,'text/plain')}
+function downloadArea(id,name){downloadBlob($(id).value,name,'text/plain')}
+function downloadBlob(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+let vidUrl=null;
+$('videoFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(vidUrl)URL.revokeObjectURL(vidUrl);vidUrl=URL.createObjectURL(f);$('videoPreview').src=vidUrl;$('videoPreview').classList.remove('hidden');$('videoInfo').textContent=`${f.name} • ${(f.size/1048576).toFixed(1)} MB`})
+function saveFrame(){let v=$('videoPreview');if(!v.src)return alert('पहले वीडियो चुनें');v.currentTime=Math.min(+$('frameTime').value||0,Math.max(0,v.duration-.1));v.onseeked=()=>{let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{let u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='video-thumbnail.png';a.click();URL.revokeObjectURL(u)})}}
+function makeShots(){let t=$('shotTopic').value||'आपकी कहानी';put('shotOut',`SHOT LIST — ${t}\n☐ Establishing wide shot\n☐ Main character close-up\n☐ Important object insert shot\n☐ Emotion / reaction shot\n☐ Story turning point\n☐ Final reveal / ending frame\n☐ Voiceover और captions check`)}
+function makeTitles(){let t=$('titleTopic').value||'आपकी कहानी';put('titleOut',[`एक कहानी जो दिल छू जाएगी | ${t}`,`आखिर ऐसा क्यों हुआ? | ${t}`,`कुछ बातें कभी भुलाई नहीं जातीं…`,`इस कहानी का अंत आपको सोचने पर मजबूर करेगा`,`एक छोटा पल, बड़ा एहसास | ${t}`].join('\n'))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter()}));
+$('search').addEventListener('input',filter);
+function filter(){let cat=document.querySelector('.tab.active').dataset.cat,q=$('search').value.toLowerCase();document.querySelectorAll('#toolgrid .card').forEach(c=>c.classList.toggle('hidden',!((cat==='all'||c.dataset.cat===cat)&&(`${c.dataset.key} ${c.innerText}`).toLowerCase().includes(q))))}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
